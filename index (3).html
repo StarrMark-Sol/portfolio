@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Duncan · Portfolio Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a confident executive readout. Short, plain sentences. Proof before claims.
+IDEA: the page behaves like a portfolio operating system: work enters, gets governed, and comes out as value.
+PICTURE: a live flow line in the hero, with work items moving from intake to executive readout.
+COLOUR and TYPE: deep StarrMark violet bands, white and pale lavender, one sky-blue accent. Hanken Grotesk.
+LAYOUT: full-width bands: hero, proof strip, systems, live tools, cases, first 90 days, experience, contact.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#120A2E);--soft:light-dark(#F3F0FA,#1C1242);--line:light-dark(#DDD5EE,#33285E);
+  --ink:light-dark(#1A1233,#F1EDFA);--ink2:light-dark(#4A4063,#C9C0E0);
+  --vio:#1F0F55;--vio2:#491EA8;--acc:#8FD3FF;--mark:light-dark(#491EA8,#B9A2FF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+em,i{font-style:normal}
+a{color:var(--mark)}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:10px}
+h3{font-size:21px;font-weight:800}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.lead{font-size:19px;color:var(--ink2);max-width:66ch;margin-bottom:28px}
+.dark{background:var(--vio);color:#fff}
+.dark .lead{color:#D7CFF2}
+.alt{background:var(--soft)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--vio) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:6px;padding:10px max(5vw,18px);flex-wrap:wrap}
+nav .me{font-weight:800;margin-right:auto;font-size:18px;color:#fff;text-decoration:none}
+nav .links{display:flex;gap:2px;flex-wrap:wrap}
+nav .links a{color:#E6E0F7;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px;font-weight:600}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;font-family:inherit;font-size:16px;font-weight:600;border:2px solid transparent;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:var(--vio)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#present{font-size:15px;min-height:40px;padding:8px 14px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.for{display:none;background:rgba(143,211,255,.16);color:var(--acc);border:1px solid rgba(143,211,255,.4);border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px;margin-bottom:18px}
+.for.on{display:inline-block}
+.hero h1{font-size:clamp(44px,6.4vw,76px);font-weight:800;letter-spacing:-.015em}
+.hero .role{font-size:clamp(20px,2.2vw,24px);font-weight:300;color:#E6E0F7;margin:12px 0 18px}
+.hero .line{font-size:20px;max-width:34ch;margin-bottom:26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.flow{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:22px 22px 14px;position:relative}
+.flow .cap{font-size:15px;color:#D7CFF2;margin-bottom:10px}
+.stages{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.stages::before{content:"";position:absolute;left:12px;top:10px;bottom:22px;width:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+.stages li{position:relative;padding:4px 0 14px}
+.stages li::before{content:"";position:absolute;left:-28px;top:9px;width:16px;height:16px;border-radius:50%;background:var(--vio);border:3px solid var(--acc)}
+.stages b{display:block;font-size:18px}
+.stages span{display:block;font-size:15px;color:#D7CFF2;line-height:1.4}
+.dot{position:absolute;left:8px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(143,211,255,.25);animation:flow 6s linear infinite}
+.dot:nth-of-type(2){animation-delay:-2s}.dot:nth-of-type(3){animation-delay:-4s}
+@keyframes flow{0%{transform:translateY(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(var(--run,300px));opacity:0}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none;opacity:0}html{scroll-behavior:auto}}
+/* proof strip */
+.proof{background:var(--vio2);color:#fff;padding:26px max(5vw,18px)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.proof b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.1;white-space:nowrap}
+.proof span{font-size:15px;color:#E6E0F7;line-height:1.35;display:block}
+/* systems */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.alt .card{background:var(--bg)}
+.card h3{margin-bottom:8px;color:var(--mark)}
+.card p{color:var(--ink2);margin:0}
+.card ul{margin:10px 0 0;padding-left:20px;color:var(--ink2)}
+.card li{margin-bottom:4px}
+/* tools */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font-family:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--vio2);border-color:var(--vio2);color:#fff}
+.tool{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.tool.on{display:grid}
+.ins{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.f{margin-bottom:12px}
+.f label{display:block;font-weight:600;margin-bottom:4px}
+.f input{width:100%;min-height:44px;font-family:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.f input[type=range]{border:0;padding:0;accent-color:var(--vio2)}
+.f input.bad{border-color:#C0352B}
+.step{display:inline-block;background:var(--vio2);color:#fff;font-size:13px;font-weight:800;border-radius:6px;padding:1px 8px;margin-right:8px}
+.err{color:#C0352B;font-weight:600;min-height:24px;margin:0}
+.outs{background:var(--vio);color:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.big{font-size:clamp(40px,5vw,60px);font-weight:800;line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.sub{color:#D7CFF2;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kv div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:15px;color:#D7CFF2}
+.kv b{display:block;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+.formula{margin-top:auto;font-size:15px;color:#E6E0F7;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+.wt{width:100%;border-collapse:collapse;font-size:15px}
+.wt th{text-align:left;font-size:14px;color:var(--ink2);font-weight:600;padding:0 4px 6px}
+.wt td{padding:3px 4px}
+.wt input{width:100%;min-height:40px;font-family:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:6px 8px}
+.wt td:not(:first-child) input{text-align:center;padding:6px 2px}
+.rank{list-style:none;margin:0 0 14px;padding:0}
+.rank li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);margin-bottom:8px}
+.rank li:first-child{background:#fff;color:var(--vio)}
+.rank .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--vio);font-weight:800}
+.rank .nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .s{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:16px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .5s ease}
+.bar.dim i{background:#B6A9D6}
+.note{font-size:15px;color:var(--ink2);margin-top:10px}
+/* cases */
+.cases{display:grid;gap:18px}
+.case{display:grid;grid-template-columns:minmax(0,.8fr) repeat(3,minmax(0,1fr));gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.case h3{font-size:22px}
+.case .where{color:var(--ink2);font-size:15px;margin-top:6px}
+.case h4{margin:0 0 4px;font-size:15px;color:var(--mark)}
+.case p,.case ul{margin:0;color:var(--ink2);font-size:16px}
+.case ul{padding-left:18px}
+.res{color:var(--ink)!important;font-weight:600}
+/* 90 days */
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.day{border-radius:16px;padding:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.day .when{color:var(--acc);font-weight:800;font-size:15px}
+.day h3{margin:4px 0 10px;font-size:24px}
+.day ol{margin:0;padding-left:20px;color:#E6E0F7}
+.day li{margin-bottom:6px}
+.day .out{margin-top:12px;font-size:15px;color:#fff;font-weight:600}
+/* experience */
+.xp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,48px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line)}
+.tl b{font-size:18px}
+.tl span{color:var(--ink2);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+.chips span{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:15px}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.contact dl{margin:0;display:grid;gap:12px}
+.contact dt{font-size:15px;color:#D7CFF2}
+.contact dd{margin:0;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.contact dd a{color:#fff}
+.copy{font-family:inherit;font-size:14px;font-weight:600;margin-left:8px;padding:4px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;min-height:32px}
+footer{background:#120A2E;color:#B9AFD6;text-align:center;padding:20px;font-size:15px}
+/* presenter mode */
+body.present{overflow:hidden}
+body.present main{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory}
+body.present main > section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center}
+body.present nav .links{display:none}
+#ptip{display:none;position:fixed;right:16px;bottom:16px;z-index:30;background:var(--vio2);color:#fff;border-radius:999px;padding:8px 16px;font-size:15px}
+body.present #ptip{display:block}
+@media (max-width:980px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .case .head{grid-column:1/-1}
+}
+@media (max-width:760px){
+  nav .links{display:none}
+  .hero .wrap,.tool.on,.xp,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid,.days,.case{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <a class="me" href="#top">Kevin Duncan</a>
+  <div class="links"><a href="#results">Results</a><a href="#systems">Systems</a><a href="#tools">Try it</a><a href="#cases">Cases</a><a href="#first-90">First 90 days</a><a href="#next-90">Next 90</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+  <button class="btn ghost" id="present" type="button" aria-pressed="false">Presenter mode</button>
+</div></nav>
+
+<main>
+<section class="band dark hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="for" id="for" aria-live="polite"></div>
+      <h1>Kevin Duncan</h1>
+      <p class="role">Enterprise Portfolio and PMO Leader · Charleston, SC · Remote-first</p>
+      <p class="line">I build the systems that let delivery scale beyond any one person, including me.</p>
+      <div class="cta">
+        <a class="btn pri" href="#contact">Start a conversation</a>
+        <a class="btn ghost" href="#tools">Try my portfolio tools</a>
+      </div>
+    </div>
+    <div class="flow" aria-label="How work moves through the systems I build">
+      <p class="cap">How work moves through a system I build</p>
+      <ol class="stages" id="stages">
+        <span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
+        <li><b>Intake</b><span>One front door. Every request classified by severity.</span></li>
+        <li><b>Prioritize</b><span>Value, urgency, and size decide the order, in the open.</span></li>
+        <li><b>Plan</b><span>Fixed cadence, capacity first, dependencies visible.</span></li>
+        <li><b>Deliver</b><span>Teams own the work. Quality gates are built in.</span></li>
+        <li><b>Read out</b><span>Weekly executive view: risk, confidence, decisions needed.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="results" aria-label="Results">
+  <div class="wrap">
+    <div><b>100+ → &lt;10</b><span>Days to resolve work, cut to single digits, as assessed by executive leadership</span></div>
+    <div><b>650+</b><span>Items resolved per quarter, six quarters in a row</span></div>
+    <div><b>4,100+</b><span>Total resolutions across the measurement period</span></div>
+    <div><b>3 in 8</b><span>Promotions in eight months: Product Owner Lead to PMO Lead to VP</span></div>
+  </div>
+</section>
+
+<section class="band" id="systems">
+  <div class="wrap">
+    <h2>What I build</h2>
+    <p class="lead">I don't run an organization on memory. I get critical work out of people's heads and into structure the whole company can run on. These are the systems I put in place. Willing people get clear goals, clear value, and clear ownership.</p>
+    <div class="grid">
+      <div class="card"><h3>A PMO from zero</h3><p>Built a PMO where none existed: a core team of 12, plus 17+ people trained across delivery, finance, and business development.</p><ul><li>Operating model codified for every role type</li><li>Hiring redesigned around real work samples</li></ul></div>
+      <div class="card"><h3>Portfolio governance</h3><p>Every forum has a purpose, attendees, and clear decision rights, so decisions happen in the room, not in hallways.</p><ul><li>Leadership FAQ for each forum</li><li>Enterprise Risk and Blocker Register with owners</li></ul></div>
+      <div class="card"><h3>Executive readouts</h3><p>A weekly portfolio pre-read for the top of the house, built on exceptions instead of status noise.</p><ul><li>Confidence signals and trend indicators</li><li>Framed decision asks, every week</li></ul></div>
+      <div class="card"><h3>Lean portfolio funding</h3><p>Designed and facilitated portfolio funding governance, including a Participatory Budgeting model and a Finance leader FAQ.</p><ul><li>Organization-wide definition of an initiative</li><li>Capacity allocation for large replacements</li></ul></div>
+      <div class="card"><h3>Quality and UAT governance</h3><p>Stood up the first formal UAT and QA framework and took a platform from unverified to demonstrated production viability.</p><ul><li>Traceability matrix, RAID, test plan</li><li>Outcome-based vendor milestones</li></ul></div>
+      <div class="card"><h3>SAFe and AI at work</h3><p>Ran one Agile Release Train through five PI Planning cycles. Build no-code AI agents in Copilot Studio and Rovo, and build working tools with Claude.</p><ul><li>Portfolio, program, and team levels in place</li><li>Trackers and agents that carry the recall</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tools">
+  <div class="wrap">
+    <h2>Try my portfolio tools</h2>
+    <p class="lead">These are a sample of the models I use to help leadership shift the conversation from opinion to evidence. Change any input. Results update as you type.</p>
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button role="tab" aria-selected="true" data-t="t-wsjf" id="b-wsjf">Prioritize: WSJF</button>
+      <button role="tab" aria-selected="false" data-t="t-cod" id="b-cod">Cost of Delay</button>
+      <button role="tab" aria-selected="false" data-t="t-ll" id="b-ll">Flow: Little's Law</button>
+    </div>
+
+    <div class="tool on" id="t-wsjf" role="tabpanel" aria-labelledby="b-wsjf">
+      <div class="ins">
+        <p style="margin-bottom:8px"><span class="step">Step 1</span>Name the work. <span class="step">Step 2</span>Score 1 to 20.</p>
+        <table class="wt"><thead><tr><th>Feature</th><th>Value</th><th>Urgency</th><th>Risk</th><th>Size</th></tr></thead><tbody id="wbody"></tbody></table>
+        <p class="err" id="werr" role="alert"></p>
+      </div>
+      <div class="outs">
+        <p class="sub" style="margin:0 0 10px">Do this first:</p>
+        <ol class="rank" id="wrank"></ol>
+        <p class="formula">Formula: WSJF = (value + urgency + risk reduction) ÷ job size. Highest score goes first.</p>
+      </div>
+    </div>
+
+    <div class="tool" id="t-cod" role="tabpanel" aria-labelledby="b-cod">
+      <div class="ins">
+        <div class="f"><label for="c-v"><span class="step">Step 1</span>Value per month at full delivery ($)</label><input id="c-v" type="number" inputmode="numeric" min="1" value="250000"></div>
+        <div class="f"><label for="c-w"><span class="step">Step 2</span>One big go-live, month</label><input id="c-w" type="number" min="1" max="60" value="12"></div>
+        <div class="f"><label for="c-a"><span class="step">Step 3</span>First incremental release, month</label><input id="c-a" type="number" min="1" max="60" value="3"></div>
+        <div class="f"><label for="c-p"><span class="step">Step 4</span>Share of value in that first release (%)</label><input id="c-p" type="number" min="1" max="100" value="40"></div>
+        <p class="err" id="cerr" role="alert"></p>
+      </div>
+      <div class="outs">
+        <p class="sub" style="margin:0">Value won back by releasing early</p>
+        <div class="big" id="c-early">$0</div>
+        <div class="kv"><div>Months of value at risk<b id="c-m">0</b></div><div>Full cost of waiting<b id="c-full">$0</b></div></div>
+        <p class="formula">Formula: cost of waiting = value per month × months between releases. Won back = cost of waiting × first-release share.</p>
+      </div>
+    </div>
+
+    <div class="tool" id="t-ll" role="tabpanel" aria-labelledby="b-ll">
+      <div class="ins">
+        <div class="f"><label for="l-w"><span class="step">Step 1</span>Work in progress today (items)</label><input id="l-w" type="number" min="1" max="10000" value="60"></div>
+        <div class="f"><label for="l-t"><span class="step">Step 2</span>Items finished per week</label><input id="l-t" type="number" min="0.1" step="0.5" value="15"></div>
+        <div class="f"><label for="l-s"><span class="step">Step 3</span>WIP limit: <b id="l-sv">30</b> items</label><input id="l-s" type="range" min="1" max="60" value="30"></div>
+        <p class="err" id="lerr" role="alert"></p>
+      </div>
+      <div class="outs">
+        <p class="sub" style="margin:0">Work finishes faster by</p>
+        <div class="big" id="l-pct">0%</div>
+        <p style="margin:8px 0 0;color:#D7CFF2">Cycle time now: <b id="l-now" style="color:#fff">0</b></p>
+        <div class="bar dim"><i id="l-b1" style="width:100%"></i></div>
+        <p style="margin:0;color:#D7CFF2">With the limit: <b id="l-aft" style="color:#fff">0</b></p>
+        <div class="bar"><i id="l-b2" style="width:50%"></i></div>
+        <p class="formula">Formula: cycle time = WIP ÷ throughput. Assumes throughput holds when less work is started.</p>
+      </div>
+    </div>
+    <p class="note">Sample numbers for illustration. No client data is used.</p>
+  </div>
+</section>
+
+<section class="band" id="cases">
+  <div class="wrap">
+    <h2>Case studies</h2>
+    <p class="lead">Situation, system, result. The employer is described, not named, to respect confidentiality.</p>
+    <div class="cases">
+      <article class="case">
+        <div class="head"><h3>Built a PMO where none existed</h3><p class="where">Regulated enterprise services firm</p></div>
+        <div><h4>Situation</h4><p>No PMO. Leaders were the bottleneck. Work took 100+ days to resolve, and priorities shifted after delivery.</p></div>
+        <div><h4>System</h4><ul><li>Built the PMO: core team of 12, 17+ trained</li><li>One front door with severity 1 to 4</li><li>Sign-off gates on priorities</li><li>One ART, five PI Planning cycles</li></ul></div>
+        <div><h4>Result</h4><ul><li class="res">Resolution time to single digits</li><li class="res">650+ per quarter, six quarters</li><li>Productivity scaled faster than the resource base</li><li>Three promotions in eight months</li><li class="res">The system outlasted my tenure: teams still hold themselves to sprint commitments</li></ul></div>
+      </article>
+      <article class="case">
+        <div class="head"><h3>Governance the executive team runs on</h3><p class="where">Same firm, VP Enterprise Portfolio</p></div>
+        <div><h4>Situation</h4><p>Decisions lived in hallways. Risks surfaced late. Funding had no shared rules.</p></div>
+        <div><h4>System</h4><ul><li>Forums with decision rights and FAQs</li><li>Enterprise Risk and Blocker Register</li><li>Weekly exception-based portfolio pre-read</li><li>Participatory Budgeting governance</li></ul></div>
+        <div><h4>Result</h4><ul><li class="res">One weekly view of risk, confidence, and decisions needed</li><li>Leaders and VPs coached on epics and Lean Portfolio Management</li></ul></div>
+      </article>
+      <article class="case">
+        <div class="head"><h3>Stabilized platform delivery</h3><p class="where">Same firm, core platform</p></div>
+        <div><h4>Situation</h4><p>Work was called done without proof. Defects piled up, and no one owned validation.</p></div>
+        <div><h4>System</h4><ul><li>A delivery cadence: work ships once it passes testing</li><li>Defect backlog triaged and standardized</li><li>A named validator for every item: QA, audit, governance, leaders</li><li>UAT governance built from stakeholder interviews</li></ul></div>
+        <div><h4>Result</h4><ul><li class="res">"Done" now requires proof</li><li class="res">Demonstrated production viability</li><li>Traceability from requirement to test to release</li></ul></div>
+      </article>
+      <article class="case">
+        <div class="head"><h3>Internal and external teams, in parallel</h3><p class="where">Same firm, offshore vendor partnership</p></div>
+        <div><h4>Situation</h4><p>Large projects needed more capacity than the internal team had. Teaching a vendor proprietary systems was high risk.</p></div>
+        <div><h4>System</h4><ul><li>Planned internally first, then wrote the plans into the statement of work</li><li>Proprietary core stayed internal; non-proprietary work went to the vendor</li><li>Binary, outcome-based vendor milestones</li><li>One UAT that accepts work across the whole stream</li></ul></div>
+        <div><h4>Result</h4><ul><li class="res">Parallel delivery on larger projects</li><li>As one stream finished, the vendor picked up the next</li><li>Vendor ramp-up kept small by design</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="first-90">
+  <div class="wrap">
+    <h2>My first 90 days with you</h2>
+    <p class="lead">Prove it small, make it visible, then make it the way the company runs.</p>
+    <div class="days">
+      <div class="day"><div class="when">Days 1–30</div><h3>Listen and baseline</h3><ol><li>Meet every leader who funds or delivers work</li><li>Map how work really flows today</li><li>Baseline lead time and throughput</li></ol><p class="out">Output: one honest picture of the portfolio</p></div>
+      <div class="day"><div class="when">Days 31–60</div><h3>Install the rhythm</h3><ol><li>Stand up intake and prioritization</li><li>Launch the risk and blocker register</li><li>Start an iterative executive pre-read</li></ol><p class="out">Output: decisions made on a cadence, in the open</p></div>
+      <div class="day"><div class="when">Days 61–90</div><h3>Prove the value</h3><ol><li>Show the first trend lines</li><li>Hand ownership to the teams</li><li>Recruit leaders into the iterative delivery cadence</li></ol><p class="out">Output: team-led and autonomous</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="next-90">
+  <div class="wrap">
+    <h2>The next 90 days</h2>
+    <p class="lead">Once the system runs on its own, I stay on to make it stronger and spread it.</p>
+    <div class="grid">
+      <div class="card"><h3>Scale what works</h3><p>Extend the intake, prioritization, and readout rhythm to the next teams and value streams.</p></div>
+      <div class="card"><h3>Grow leaders into owners</h3><p>Coach leaders until they run the forums, the pre-read, and the planning cycle themselves.</p></div>
+      <div class="card"><h3>Measure and improve</h3><p>Review flow and outcome trends each quarter, and tune governance to what the data shows.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap xp">
+    <div>
+      <h2>Experience</h2>
+      <p class="lead" style="margin-bottom:8px">15+ years in regulated financial services, insurance, and federal programs.</p>
+      <ul class="tl">
+        <li><b>Principal · StarrMark Solutions LLC</b><span>Enterprise portfolio and transformation leadership</span></li>
+        <li><b>VP Enterprise Portfolio · Regulated enterprise services firm</b><span>Promoted from Product Owner Lead and PMO Lead in eight months</span></li>
+        <li><b>Bank of America</b><span>Three engagements, including Enterprise Agile Coach and Product Leader</span></li>
+        <li><b>Wells Fargo · Sunbelt Rentals · Fidelity</b><span>Enterprise coaching and Lean-Agile leadership</span></li>
+        <li><b>Blue Cross Blue Shield of NC and SC</b><span>Insurance delivery and coaching</span></li>
+        <li><b>Booz Allen Hamilton · Equifax</b><span>Federal program delivery (VA) and financial data</span></li>
+        <li><b>Verizon Wireless · Sr. Project Manager</b><span>Seven years leading a corporate operation through three supervisors</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:8px">Certifications</h3>
+      <div class="chips"><span>ICP-LPM</span><span>ICAgile ICP</span><span>PSM I</span><span>SAFe Scrum Practitioner</span><span>SAFe SPC (earned)</span><span>SAFe Agilist 6.0 (earned)</span></div>
+      <h3>Education</h3>
+      <div class="chips"><span>MBA, American InterContinental University</span><span>BBA, American InterContinental University</span></div>
+      <h3>Tools</h3>
+      <div class="chips"><span>Jira</span><span>Confluence</span><span>Azure DevOps</span><span>SharePoint</span><span>Copilot Studio</span><span>Atlassian Rovo</span><span>Claude</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk about your portfolio</h2>
+      <p class="lead">Open to VP and Director roles in enterprise portfolio and PMO leadership, and to fractional or interim Head of PMO work.</p>
+      <div class="cta"><a class="btn pri" href="https://www.linkedin.com/in/kevinwduncan/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+    </div>
+    <dl>
+      <div><dt>Roles</dt><dd><a href="mailto:kevinwduncan.agile@gmail.com">kevinwduncan.agile@gmail.com</a><button class="copy" data-copy="kevinwduncan.agile@gmail.com" type="button">Copy</button></dd></div>
+      <div><dt>Consulting</dt><dd><a href="mailto:kevin@starrmarksolutionsllc.com">kevin@starrmarksolutionsllc.com</a><button class="copy" data-copy="kevin@starrmarksolutionsllc.com" type="button">Copy</button></dd></div>
+      <div><dt>LinkedIn</dt><dd>linkedin.com/in/kevinwduncan</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer>Kevin Duncan · StarrMark Solutions LLC · Charleston, SC</footer>
+<div id="ptip">Presenter mode: ↑ ↓ to move, Esc to exit</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+const f1=v=>{const r=Math.round(v*10)/10;return r%1===0?r.toFixed(0):r.toFixed(1)};
+
+/* tailored greeting from #for-Company-Name */
+const greet=()=>{
+  const m=/^#for-([A-Za-z0-9-]{1,60})$/.exec(location.hash), el=$("#for");
+  if(m){el.textContent="Prepared for "+m[1].replace(/-+/g," ").trim();el.classList.add("on")}
+  else if(!/^#for-/.test(location.hash)){/* keep earlier greeting while browsing sections */}
+};
+greet(); addEventListener("hashchange",greet);
+
+/* flow animation distance */
+const run=()=>{const ol=$("#stages");if(ol)ol.style.setProperty("--run",(ol.clientHeight-40)+"px")};
+run(); new ResizeObserver(run).observe($("#stages"));
+
+/* tabs */
+$$(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  $$(".tabs button").forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);$("#"+x.dataset.t).classList.toggle("on",on)});
+}));
+
+/* validation helper */
+const val=(id,min,max)=>{const el=$("#"+id),v=parseFloat(el.value),ok=isFinite(v)&&v>=min&&v<=max;el.classList.toggle("bad",!ok);return ok?v:null};
+
+/* WSJF */
+const W=[["Self-service portal",8,8,5,5],["Fraud detection model",13,5,8,8],["Reporting refresh",5,3,2,2],["Legacy API retirement",3,5,13,13]];
+$("#wbody").innerHTML=W.map((r,i)=>`<tr><td><input id="wn${i}" maxlength="40" value="${esc(r[0])}" aria-label="Feature ${i+1} name"></td>`+
+  ["value","urgency","risk reduction","job size"].map((l,j)=>`<td><input id="w${i}${j}" type="number" min="1" max="20" value="${r[j+1]}" aria-label="Feature ${i+1} ${l}"></td>`).join("")+`</tr>`).join("");
+const wsjf=()=>{
+  let bad=false;const rows=W.map((_,i)=>{const v=[0,1,2,3].map(j=>val(`w${i}${j}`,1,20));if(v.includes(null))bad=true;
+    return{nm:$("#wn"+i).value.trim()||`Feature ${i+1}`,s:bad?0:(v[0]+v[1]+v[2])/v[3]}});
+  $("#werr").textContent=bad?"Scores must be whole numbers from 1 to 20.":"";
+  if(bad)return;
+  rows.sort((a,b)=>b.s-a.s);
+  $("#wrank").innerHTML=rows.map((r,k)=>`<li><span class="n">${k+1}</span><span class="nm">${esc(r.nm)}</span><span class="s">${r.s.toFixed(2)}</span></li>`).join("");
+};
+$$("#wbody input").forEach(i=>i.addEventListener("input",wsjf)); wsjf();
+
+/* Cost of Delay */
+const cod=()=>{
+  const v=val("c-v",1,1e9),w=val("c-w",1,60),a=val("c-a",1,60),p=val("c-p",1,100);let msg="";
+  if([v,w,a,p].includes(null))msg="Check the highlighted field.";
+  else if(a>=w){msg="The first release must come before the big go-live.";$("#c-a").classList.add("bad")}
+  $("#cerr").textContent=msg; if(msg)return;
+  const m=w-a,full=v*m;
+  $("#c-m").textContent=m; $("#c-full").textContent=usd.format(full); $("#c-early").textContent=usd.format(full*p/100);
+};
+["c-v","c-w","c-a","c-p"].forEach(id=>$("#"+id).addEventListener("input",cod)); cod();
+
+/* Little's Law */
+const ll=()=>{
+  const w=val("l-w",1,10000),t=val("l-t",0.1,10000),s=$("#l-s");
+  if(w===null||t===null){$("#lerr").textContent="Check the highlighted field.";return}
+  $("#lerr").textContent=""; s.max=Math.round(w); if(+s.value>w)s.value=Math.round(w);
+  const lim=+s.value,now=w/t,aft=lim/t;
+  $("#l-sv").textContent=lim; $("#l-now").textContent=f1(now)+" weeks"; $("#l-aft").textContent=f1(aft)+" weeks";
+  $("#l-pct").textContent=Math.round((1-aft/now)*100)+"%"; $("#l-b2").style.width=Math.max(aft/now*100,1)+"%";
+};
+["l-w","l-t","l-s"].forEach(id=>$("#"+id).addEventListener("input",ll)); ll();
+
+/* copy buttons */
+$$(".copy").forEach(b=>b.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select to copy"}
+  setTimeout(()=>b.textContent="Copy",1800);
+}));
+
+/* presenter mode */
+const pbtn=$("#present"),main=$("main");
+const secs=()=>$$("main > section");
+const setPresent=on=>{
+  document.body.classList.toggle("present",on); pbtn.setAttribute("aria-pressed",on); pbtn.textContent=on?"Exit presenter":"Presenter mode";
+  if(on){try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}}
+  else{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+};
+pbtn.addEventListener("click",()=>setPresent(!document.body.classList.contains("present")));
+const cur=()=>{const y=main.scrollTop;let i=0;secs().forEach((s,k)=>{if(s.offsetTop-main.offsetTop<=y+10)i=k});return i};
+addEventListener("keydown",e=>{
+  if(!document.body.classList.contains("present"))return;
+  const t=e.target; if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+  const list=secs();
+  if(e.key==="Escape"){setPresent(false);return}
+  if(["ArrowDown","PageDown","ArrowRight"," "].includes(e.key)){e.preventDefault();list[Math.min(cur()+1,list.length-1)].scrollIntoView({behavior:"smooth"})}
+  if(["ArrowUp","PageUp","ArrowLeft"].includes(e.key)){e.preventDefault();list[Math.max(cur()-1,0)].scrollIntoView({behavior:"smooth"})}
+});
+$$("nav a").forEach(a=>a.addEventListener("click",()=>{if(document.body.classList.contains("present"))setPresent(false)}));
+}
+</script>
+</body>
+</html>
